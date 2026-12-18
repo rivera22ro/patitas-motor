@@ -83,8 +83,23 @@ Porque en una pila siempre agregamos y sacamos por el mismo lado (arriba, al fin
 ## Resumen de estructuras — Patitas v0.2
 
  Estructura | Principio | Uso en Patitas | Operaciones principales y costo |
-
  ListaEnlazada | Secuencial (un nodo apunta al siguiente) | Historial clínico de cada mascota | Agregar inicio/final: O(1), Buscar/Eliminar: O(n) 
  Cola | FIFO (primero en entrar, primero en salir) | Sala de espera (urgencias y generales) | Encolar: O(1), Desencolar: O(1), Ver frente: O(1) 
  Pila | LIFO (último en entrar, primero en salir) | Botones Deshacer y Rehacer del editor | Apilar: O(1), Desapilar: O(1), Ver tope: O(1)
  Map (RegistroClinico) | Clave → Valor | Encontrar rápido el historial de una mascota por su nombre | Buscar/Guardar: O(1) promedio |
+
+
+ #           Dia 3
+
+ # Catálogo anidado 
+
+# ¿Cómo funciona cada función?
+ contarServicios: Cuenta los servicios de la carpeta actual y le suma los que haya en cada subcarpeta. Para cuando ya no hay más subcarpetas.
+ listarCatalogo: Muestra el nombre de la carpeta y sus servicios con espacios hacia la derecha. Por cada subcarpeta adentro, hace lo mismo pero con un nivel más de espacio.
+ profundidad: Mira qué tan honda es la carpeta más profunda y le suma 1 (el nivel actual). Si no tiene subcarpetas, devuelve 1.
+
+# Ejemplo paso a paso: contarServicios("Cirugías")
+ Entra a Cirugías (0 servicios propios) y revisa sus subcarpetas.
+ Entra a Esterilización -> cuenta 2 (Gata y Perra).
+ Entra a Limpieza dental -> cuenta 1 (Con anestesia).
+ Vuelve a Cirugías, suma todo (0 + 2 + 1) y devuelve 3.
