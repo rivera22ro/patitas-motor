@@ -53,7 +53,6 @@ const catalogo = {
   ]
 }
 
-
 function contarServicios(categoria) {
   let total = categoria.servicios.length
   for (const sub of categoria.subcategorias) {
@@ -61,7 +60,6 @@ function contarServicios(categoria) {
   }
   return total
 }
-
 
 function listarCatalogo(categoria, nivel = 0) {
   const sangria = '  '.repeat(nivel)
@@ -75,7 +73,6 @@ function listarCatalogo(categoria, nivel = 0) {
     listarCatalogo(sub, nivel + 1)
   }
 }
-
 
 function profundidad(categoria) {
   if (categoria.subcategorias.length === 0) {
@@ -92,13 +89,80 @@ function profundidad(categoria) {
   return 1 + maxHijo
 }
 
+function buscarServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre.toLowerCase() === nombre.toLowerCase()) {
+      return servicio
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const encontrado = buscarServicio(sub, nombre)
+    if (encontrado !== null) {
+      return encontrado
+    }
+  }
+
+  return null
+}
+
+function rutaDeServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre.toLowerCase() === nombre.toLowerCase()) {
+      return [categoria.nombre, servicio.nombre]
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const rutaHijo = rutaDeServicio(sub, nombre)
+    if (rutaHijo !== null) {
+      return [categoria.nombre, ...rutaHijo]
+    }
+  }
+
+  return null
+}
+
+function sumarPrecios(categoria) {
+  let total = 0
+  for (const servicio of categoria.servicios) {
+    total += servicio.precio
+  }
+  for (const sub of categoria.subcategorias) {
+    total += sumarPrecios(sub)
+  }
+  return total
+}
+
+function precioPaquete(categoria) {
+  const total = sumarPrecios(categoria)
+  return total * 0.9
+}
+
+function serviciosEnRango(categoria, min, max, resultado = []) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.precio >= min && servicio.precio <= max) {
+      resultado.push(servicio)
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    serviciosEnRango(sub, min, max, resultado)
+  }
+
+  return resultado
+}
+
 module.exports = {
   catalogo,
   contarServicios,
   listarCatalogo,
-  profundidad
+  profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  precioPaquete,
+  serviciosEnRango
 }
-
 
 if (require.main === module) {
   console.log('=== CATÁLOGO ORIGINAL ===')
@@ -106,7 +170,6 @@ if (require.main === module) {
   console.log('\nTotal servicios (debe ser 9):', contarServicios(catalogo))
   console.log('Profundidad original (debe ser 3):', profundidad(catalogo))
 
- 
   const especializada = catalogo.subcategorias[0].subcategorias[0]
   especializada.subcategorias.push({
     nombre: 'Oftalmología',

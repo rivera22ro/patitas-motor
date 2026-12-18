@@ -103,3 +103,14 @@ Porque en una pila siempre agregamos y sacamos por el mismo lado (arriba, al fin
  Entra a Esterilización -> cuenta 2 (Gata y Perra).
  Entra a Limpieza dental -> cuenta 1 (Con anestesia).
  Vuelve a Cirugías, suma todo (0 + 2 + 1) y devuelve 3.
+
+# Búsqueda, rutas y paquetes
+
+# Error común: aplicar el 10% de descuento en cada llamada
+En Cirugías hay 3 servicios que suman $780.000 (280.000 + 350.000 + 150.000).
+ Forma correcta (descuento una sola vez al final): 780.000 * 0.9 = $702.000.
+ Forma incorrecta (descuento en cada subcarpeta y luego otra vez arriba):
+   En Esterilización: (280.000 + 350.000) * 0.9 = 567.000.
+   En Limpieza dental: 150.000 * 0.9 = 135.000.
+   Al volver a Cirugías y volver a aplicar 10%: (567.000 + 135.000) * 0.9 = $631.800.
+  Esto cobraría $70.200 menos porque a cada servicio se le aplicó el descuento dos veces.
