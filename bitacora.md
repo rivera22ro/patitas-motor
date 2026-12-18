@@ -6,7 +6,6 @@
 ¿Qué pasa si asignamos null al siguiente del primer nodo (nodo1.siguiente = null)?
 El recorrido con while (actual !== null) imprime únicamente la primera atención (02/02) y luego se detiene. Los nodos 2 y 3 quedan inalcanzables porque nadie guarda una referencia hacia ellos y la cadena se rompió.
 
-
  **Cambios de referencias en ListaEnlazada**
 Lista vacía: cabeza = nuevo, cola = nuevo.
 Agregar al final (1 o varios nodos): cola.siguiente = nuevo, cola = nuevo.
@@ -20,14 +19,12 @@ aArreglo              O(n)
 estaVacia             O(1)
 obtenerTamanio        O(1)
 
-
  **Casos de eliminación**
 Eliminar cabeza: cabeza = cabeza.siguiente (si queda null, también cola = null).
 Eliminar nodo intermedio: anterior.siguiente = actual.siguiente.
 Eliminar cola: anterior.siguiente = null, cola = anterior.
 ¿Por qué eliminar la cola en una lista simplemente enlazada requiere recorrerla (O(n))?
 Porque aunque tenemos referencia directa a cola, en una lista simplemente enlazada los nodos solo apuntan hacia adelante (siguiente). Para poder actualizar cola al nodo anterior y poner su siguiente en null, necesitamos recorrer desde cabeza hasta encontrar cuál es el penúltimo nodo.
-
 
 Tabla comparativa (ListaEnlazada vs. Arreglo)
 
@@ -37,8 +34,6 @@ Agregar al inicio                           O(1)            O(n)
 Acceder a la atención número k              O(n)            O(1)
 Buscar                                      O(n)            O(n)
 Eliminar la primera                         O(1)            O(n)
-
-
 
 #                     Dia 2
 
@@ -53,3 +48,16 @@ Ver frente (verFrente)	                 O(1)	                   O(1)
 
  Arreglo con shift(): Es como una fila de sillas numeradas (0, 1, 2...). Cuando atienden al de la silla 0, todos los demás tienen que pararse y correrse una silla a la izquierda para llenar el hueco. Con 100.000 turnos, eso es un trabajo enorme y por eso tardó 620.91ms (costo O(n) por cada turno).
  Cola con nodos: Nadie se mueve de su puesto. Solo hay un letrero (frente) que señala al primero de la fila. Cuando lo atienden, simplemente movemos el letrero al siguiente. No importa si hay 5 o 100.000 turnos esperando: siempre es un solo paso y por eso tardó apenas 22.068ms costo O(1).
+ 
+#     Urgencias primero 
+
+1. 8:00 — Solo ha llegado Toby (General). Entra de una: 8:00 a 8:20 (espera: 0 min).
+2. 8:20 — Ya llegaron Max (8:05, G), Luna (8:10, U) y Simón (8:20, G). Se atiende la urgencia Luna: 8:20 a 8:40 (espera: 10 min).
+3. 8:40 — Ya llegaron Kira (8:25, U) y Nala (8:40, G). Se atiende la urgencia Kira: 8:40 a 9:00 (espera: 15 min).
+4. 9:00 — Llega Rocky (9:00, U). Pasa de primero por ser urgencia: 9:00 a 9:20 (espera: 0 min).
+5. 9:20 — Ya no hay urgencias. Entra Max (8:05, G): 9:20 a 9:40 (espera: 75 min).
+6. 9:40 — Entra Simón (8:20, G): 9:40 a 10:00 (espera: 80 min).
+7. 10:00 — Entra Nala (8:40, G): 10:00 a 10:20 (espera: 80 min).
+
+ Promedio Urgencias: (10 + 15 + 0) / 3 = 8.33 min
+ Promedio Generales: (0 + 75 + 80 + 80) / 4 = 58.75 min
