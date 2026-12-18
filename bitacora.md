@@ -77,4 +77,14 @@ Porque en una pila siempre agregamos y sacamos por el mismo lado (arriba, al fin
 5. deshacer: Historial [A] | Deshacer [agregar(A)] | Rehacer [eliminar(A), agregar(B)]
 6. rehacer: Historial [A, B] | Deshacer [agregar(A), agregar(B)] | Rehacer [eliminar(A)]
 7. agregar C: Historial [A, B, C] | Deshacer [agregar(A), agregar(B), agregar(C)] | Rehacer []
-8. rehacer: Sin cambios (la pila de rehacer está vacía). Historial [A, B, C].
+8. rehacer: Sin cambios (la pila de rehacer está vacía). Historial [A, B, C]
+
+
+## Resumen de estructuras — Patitas v0.2
+
+ Estructura | Principio | Uso en Patitas | Operaciones principales y costo |
+
+ ListaEnlazada | Secuencial (un nodo apunta al siguiente) | Historial clínico de cada mascota | Agregar inicio/final: O(1), Buscar/Eliminar: O(n) 
+ Cola | FIFO (primero en entrar, primero en salir) | Sala de espera (urgencias y generales) | Encolar: O(1), Desencolar: O(1), Ver frente: O(1) 
+ Pila | LIFO (último en entrar, primero en salir) | Botones Deshacer y Rehacer del editor | Apilar: O(1), Desapilar: O(1), Ver tope: O(1)
+ Map (RegistroClinico) | Clave → Valor | Encontrar rápido el historial de una mascota por su nombre | Buscar/Guardar: O(1) promedio |

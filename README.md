@@ -12,3 +12,6 @@ Motor v0.1 para gestionar historiales clínicos de la clínica veterinaria Patit
  Prueba de nodos (MiniReto 1): node pruebas/nodos.js
  Pruebas de lista y casos borde (MiniReto 2 y 3): node pruebas/lista.js
  Reporte clínico v0.1 (MiniReto 4): node src/reporte.js
+
+
+ 
