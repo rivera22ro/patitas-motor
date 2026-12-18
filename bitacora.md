@@ -37,3 +37,19 @@ Agregar al inicio                           O(1)            O(n)
 Acceder a la atención número k              O(n)            O(1)
 Buscar                                      O(n)            O(n)
 Eliminar la primera                         O(1)            O(n)
+
+
+
+#                     Dia 2
+
+ **Medición con 100.000 turnos**
+ Cola (nodos): 22.068ms
+ Arreglo (push + shift): 620.91ms
+
+ #      Operación	                  Cola (nodos)	         Arreglo (push/shift)
+Encolar (encolar / push)	             O(1)	                   O(1) amortizado
+Desencolar (desencolar / shift)	         O(1)	                   O(n)
+Ver frente (verFrente)	                 O(1)	                   O(1)
+
+ Arreglo con shift(): Es como una fila de sillas numeradas (0, 1, 2...). Cuando atienden al de la silla 0, todos los demás tienen que pararse y correrse una silla a la izquierda para llenar el hueco. Con 100.000 turnos, eso es un trabajo enorme y por eso tardó 620.91ms (costo O(n) por cada turno).
+ Cola con nodos: Nadie se mueve de su puesto. Solo hay un letrero (frente) que señala al primero de la fila. Cuando lo atienden, simplemente movemos el letrero al siguiente. No importa si hay 5 o 100.000 turnos esperando: siempre es un solo paso y por eso tardó apenas 22.068ms costo O(1).
