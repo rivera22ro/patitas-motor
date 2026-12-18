@@ -117,6 +117,45 @@ class ListaEnlazada {
 
     return null
   }
+
+/* metodo recursivo */
+
+  tamanioRecursivo() {
+    function contar(nodo) {
+      if (nodo === null) return 0
+      return 1 + contar(nodo.siguiente)
+    }
+    return contar(this.cabeza)
+  }
+
+  costoTotalRecursivo() {
+    function sumar(nodo) {
+      if (nodo === null) return 0
+      return nodo.dato.costo + sumar(nodo.siguiente)
+    }
+    return sumar(this.cabeza)
+  }
+
+  buscarRecursivo(condicion) {
+    function buscarNodo(nodo) {
+      if (nodo === null) return null
+      if (condicion(nodo.dato)) return nodo.dato
+      return buscarNodo(nodo.siguiente)
+    }
+    return buscarNodo(this.cabeza)
+  }
+
+  imprimirAlReves() {
+    function recorrerInverso(nodo) {
+      if (nodo === null) return
+      recorrerInverso(nodo.siguiente) // primero baja hasta el final
+      console.log(`  - ${nodo.dato.fecha} | ${nodo.dato.motivo} | $${nodo.dato.costo.toLocaleString('es-CO')}`)
+    }
+    recorrerInverso(this.cabeza)
+  }
+
+
+
 }
 
 module.exports = ListaEnlazada

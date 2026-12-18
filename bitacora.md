@@ -114,3 +114,28 @@ En Cirugías hay 3 servicios que suman $780.000 (280.000 + 350.000 + 150.000).
    En Limpieza dental: 150.000 * 0.9 = 135.000.
    Al volver a Cirugías y volver a aplicar 10%: (567.000 + 135.000) * 0.9 = $631.800.
   Esto cobraría $70.200 menos porque a cada servicio se le aplicó el descuento dos veces.
+
+  # El historial de forma recursiva
+
+ Resultados: Dieron igual que las versiones normales:
+   Lola: 3 atenciones, $275.000, vacuna 02/02.
+   Toby: 3 atenciones, $265.000, vacuna 05/04.
+   Mía: 2 atenciones, $280.000, sin vacuna.
+ imprimirAlReves(): Mostró de la más nueva a la más vieja porque primero baja hasta el último nodo y recién al devolverse va imprimiendo. JavaScript guarda el camino solo, sin usar arreglos ni pilas.
+ Prueba con 100.000 atenciones: Salió el error RangeError: Maximum call stack size exceeded. Se llenó el espacio de memoria que JavaScript tiene para guardar tantas llamadas seguidas.
+ Decisión final: Para el motor dejamos las versiones iterativas (normales) en tamaño, costo y búsqueda porque no llenan la memoria si hay muchos datos. La recursiva de imprimir al revés sirve solo para historiales cortos.
+
+
+ #  Cierre — Patitas v1.0
+
+Resumen de los 12 MiniRetos y qué usamos para cada problema:
+ Nodo: la pieza básica para unir un dato con el siguiente.
+ ListaEnlazada (Retos 2 y 3): para los historiales, porque permite agregar al inicio o al final en un solo paso.
+ RegistroClinico (Reto 4): un Map para encontrar el historial de cada mascota por su nombre.
+ Cola (Reto 5): fila FIFO para la sala de espera; mucho más rápida que Array.shift().
+ Recepcion (Reto 6): dos colas separadas para atender urgencias antes que consultas generales.
+ Pila y Editor (Reto 7): dos pilas LIFO para poder deshacer y rehacer cambios al instante.
+ Simulación v0.2 (Reto 8): juntó recepción, editor e historiales en una mañana real.
+ Catálogo recursivo (Retos 9 y 10): recursión para recorrer carpetas dentro de carpetas, buscar rutas y calcular paquetes.
+ Historial recursivo (Reto 11): mostró que la recursión llena la memoria si la lista es gigante (100.000 datos).
+ Lanzamiento v1.0 (Reto 12): código ordenado en estructuras/ y dominio/, demo.js, pruebas/todo.js y documentación lista.
