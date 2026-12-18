@@ -48,7 +48,7 @@ Ver frente (verFrente)	                 O(1)	                   O(1)
 
  Arreglo con shift(): Es como una fila de sillas numeradas (0, 1, 2...). Cuando atienden al de la silla 0, todos los demás tienen que pararse y correrse una silla a la izquierda para llenar el hueco. Con 100.000 turnos, eso es un trabajo enorme y por eso tardó 620.91ms (costo O(n) por cada turno).
  Cola con nodos: Nadie se mueve de su puesto. Solo hay un letrero (frente) que señala al primero de la fila. Cuando lo atienden, simplemente movemos el letrero al siguiente. No importa si hay 5 o 100.000 turnos esperando: siempre es un solo paso y por eso tardó apenas 22.068ms costo O(1).
- 
+
 #     Urgencias primero 
 
 1. 8:00 — Solo ha llegado Toby (General). Entra de una: 8:00 a 8:20 (espera: 0 min).
@@ -61,3 +61,20 @@ Ver frente (verFrente)	                 O(1)	                   O(1)
 
  Promedio Urgencias: (10 + 15 + 0) / 3 = 8.33 min
  Promedio Generales: (0 + 75 + 80 + 80) / 4 = 58.75 min
+
+
+
+ #  Deshacer y rehacer con dos pilas 
+
+# ¿Por qué usé un arreglo para `Pila`?
+Porque en una pila siempre agregamos y sacamos por el mismo lado (arriba, al final del arreglo) usando push y pop. Nadie tiene que correrse de lugar, así que todas las operaciones (apilar, desapilar, verTope, estaVacia, tamanio) son instantáneas O(1) y el código queda muy simple.
+
+# Traza de los 8 pasos 
+1. agregar A: Historial [A] | Deshacer [agregar(A)] | Rehacer []
+2. agregar B: Historial [A, B] | Deshacer [agregar(A), agregar(B)] | Rehacer []
+3. eliminar A: Historial [B] | Deshacer [agregar(A), agregar(B), eliminar(A)] | Rehacer []
+4. deshacer: Historial [B, A] | Deshacer [agregar(A), agregar(B)] | Rehacer [eliminar(A)]
+5. deshacer: Historial [A] | Deshacer [agregar(A)] | Rehacer [eliminar(A), agregar(B)]
+6. rehacer: Historial [A, B] | Deshacer [agregar(A), agregar(B)] | Rehacer [eliminar(A)]
+7. agregar C: Historial [A, B, C] | Deshacer [agregar(A), agregar(B), agregar(C)] | Rehacer []
+8. rehacer: Sin cambios (la pila de rehacer está vacía). Historial [A, B, C].
