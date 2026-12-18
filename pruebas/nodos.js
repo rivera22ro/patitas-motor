@@ -1,6 +1,8 @@
+
 const Nodo = require('../src/Nodo')
 
-// Crear los tres nodos con las atenciones de Lola
+/*----------*/
+
 const nodo1 = new Nodo({
   fecha: '02/02',
   motivo: 'Vacunación anual',
@@ -22,13 +24,15 @@ const nodo3 = new Nodo({
   costo: 150000
 })
 
-// Enlazar manualmente en orden cronológico
+/*----------*/
+
 nodo1.siguiente = nodo2
 nodo2.siguiente = nodo3
 
 const cabeza = nodo1
 
-// Primer recorrido: imprimir cada atención
+/*----------*/
+
 console.log('--- Historial de Lola ---')
 let actual = cabeza
 while (actual !== null) {
@@ -37,7 +41,8 @@ while (actual !== null) {
   actual = actual.siguiente
 }
 
-// Segundo recorrido: calcular costo total
+/*----------*/
+
 let costoTotal = 0
 actual = cabeza
 while (actual !== null) {

@@ -1,3 +1,5 @@
+
+
 class Nodo {
   constructor(dato) {
     this.dato = dato
